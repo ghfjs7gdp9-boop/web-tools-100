@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registro de práctica de kanji | Herramientas web gratuitas</title>
+<meta name="description" content="Registra cuántos kanji (caracteres japoneses) practicaste y cuántas veces los escribiste. Gratis, sin registro. Tus datos se quedan en tu navegador.">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="hsl(295 65% 38%)">
+<style>
+:root{--accent:hsl(295 65% 38%);--accent2:hsl(345 70% 55%);--ink:#1c1917;--muted:#57534e;--line:hsl(295 25% 86%)}
+*{box-sizing:border-box}body{margin:0;font-family:'Avenir Next','Hiragino Sans',sans-serif;background:repeating-linear-gradient(45deg,hsl(295 60% 96%) 0 18px,#fff 18px 36px);color:var(--ink);line-height:1.7;min-height:100vh}
+header{padding:30px 20px;background:linear-gradient(120deg,hsl(295 65% 38%),hsl(345 70% 55%));color:#fff;text-align:left}header a{color:inherit;opacity:.85;font-size:14px}
+.wrap{max-width:680px;margin:0 auto;padding:20px}h1{margin:6px 0;font-size:32px;line-height:1.3;letter-spacing:0}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:2px;padding:20px;margin:16px 0;box-shadow:none}
+label{display:block;font-weight:700;margin:14px 0 4px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;font-size:17px;background:#fff}
+button{background:var(--accent);color:#fff;border:0;border-radius:2px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.sub{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.result{font-size:34px;font-weight:800;color:var(--accent);margin:10px 0;word-break:break-all;text-align:center;background:hsl(295 70% 94%);border-radius:2px;padding:14px}
+.ad{border:1px dashed #a8a29e;color:#78716c;text-align:center;padding:18px;margin:20px 0;border-radius:12px;background:#fff;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+footer{padding:24px 20px;color:var(--muted);font-size:14px;text-align:center}footer a{color:var(--accent)}
+.muted{color:var(--muted)}.badge{display:inline-block;background:var(--accent2);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4779385095220953" crossorigin="anonymous"></script><meta name="google-adsense-account" content="ca-pub-4779385095220953"><link rel="alternate" hreflang="ja" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/"><link rel="alternate" hreflang="en" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/en/"><link rel="alternate" hreflang="es" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/es/"><link rel="alternate" hreflang="ko" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/ko/"><link rel="alternate" hreflang="id" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/id/"><link rel="alternate" hreflang="hi" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/hi/"><link rel="alternate" hreflang="zh-TW" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/zh-tw/"><link rel="alternate" hreflang="x-default" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/kanji-renshuu-kiroku/"></head><body>
+<header><div class="wrap" style="padding:0"><p><span class="badge">Estudio</span></p><h1>Registro de práctica de kanji</h1><p>Registra cuántos kanji (caracteres japoneses) practicaste y cuántas veces los escribiste.</p></div></header>
+<main class="wrap">
+<div class="ad" data-ad-slot="top">Publicidad</div>
+<div class="card"><h2>Añadir el registro de hoy</h2>
+<label for="date">Fecha</label><input id="date" type="date"><label for="kanjiCount">Kanji practicados (caracteres)</label><input id="kanjiCount" type="number" step="any" inputmode="decimal" value="20">
+<label for="writingCount">Veces escritos (veces)</label><input id="writingCount" type="number" step="any" inputmode="decimal" value="100">
+<button id="addBtn" type="button">Añadir registro</button><button class="sub" id="csvBtn" type="button">Exportar CSV</button>
+<h3>Resumen</h3><div id="summary" class="result" style="font-size:20px">—</div>
+<h3>Registros</h3><div id="list" class="muted">Aún no hay registros</div></div>
+<section class="card"><h2>Cómo usar esta herramienta</h2>
+<p>Repasa al día siguiente los kanji que hayas fallado.</p>
+<ol><li>Introduce tus datos en los campos de arriba (los valores preestablecidos son ejemplos).</li>
+<li>Introduce una fecha y tus datos, y pulsa «Añadir registro» para actualizar la lista, el total y la media.</li>
+<li>Tus datos nunca se envían a un servidor. Se guardan solo en este navegador (localStorage), así que si borras los datos del navegador se eliminarán.</li></ol>
+<h2>Preguntas frecuentes</h2>
+<p><strong>P. ¿Es gratis? ¿Necesito una cuenta?</strong><br>R. Sí, es gratis y no necesitas registrarte. Añádela a tu pantalla de inicio para usarla como una app (compatible con PWA).</p>
+<p><strong>P. ¿Puedo basar mis decisiones en el resultado?</strong><br>R. Tómalo como una referencia aproximada. Para decisiones importantes sobre impuestos, salud o contratos, consulta siempre fuentes oficiales o a un profesional.</p>
+<p class="muted">Palabras clave relacionadas: registro de práctica de kanji estudio de japonés</p></section>
+<div class="ad" data-ad-slot="bottom">Publicidad</div>
+</main><footer><a href="../../../es/privacy.html">Política de privacidad</a>｜<a href="../../../es/operator.html">Información del operador</a><p class="lang-switch" style="font-size:13px"><a href="../" hreflang="ja">日本語</a> <a href="../en/" hreflang="en">EN</a> <a href="../ko/" hreflang="ko">한국어</a> <a href="../id/" hreflang="id">ID</a> <a href="../hi/" hreflang="hi">हिन्दी</a> <a href="../zh-tw/" hreflang="zh-TW">繁體中文</a></p></footer>
+<script>
+const KEY='tool-kanji-renshuu-kiroku';const FIELDS=[{"id": "kanjiCount", "label": "Kanji practicados (caracteres)", "default": 20}, {"id": "writingCount", "label": "Veces escritos (veces)", "default": 100}];
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+function load(){return JSON.parse(localStorage.getItem(KEY)||'[]')}
+function render(){const rows=load();const list=document.getElementById('list');
+ if(!rows.length){list.textContent='Aún no hay registros';document.getElementById('summary').textContent='—';return}
+ list.innerHTML='<table><tr><th>Fecha</th>'+FIELDS.map(f=>`<th>${f.label}</th>`).join('')+'<th></th></tr>'+
+ rows.slice().reverse().map((r,i)=>`<tr><td>${r.date}</td>`+FIELDS.map(f=>`<td>${r[f.id]}</td>`).join('')+`<td><button class="sub" data-del="${rows.length-1-i}">Eliminar</button></td></tr>`).join('')+'</table>';
+ list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=load();a.splice(+b.dataset.del,1);localStorage.setItem(KEY,JSON.stringify(a));render()});
+ document.getElementById('summary').textContent=FIELDS.map(f=>{const s=rows.reduce((a,r)=>a+(+r[f.id]||0),0);return `${f.label} Total ${s.toLocaleString('es-ES')} / Media ${(s/rows.length).toLocaleString('es-ES',{maximumFractionDigits:1})}`}).join('　')+' ('+rows.length+' registros)'}
+document.getElementById('addBtn').onclick=()=>{const r={date:document.getElementById('date').value};FIELDS.forEach(f=>r[f.id]=parseFloat(document.getElementById(f.id).value)||0);
+ const a=load();a.push(r);localStorage.setItem(KEY,JSON.stringify(a));render()};
+document.getElementById('csvBtn').onclick=()=>{const rows=load();const csv='fecha,'+FIELDS.map(f=>f.id).join(',')+'\n'+rows.map(r=>[r.date,...FIELDS.map(f=>r[f.id])].join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='kanji-renshuu-kiroku.csv';a.click()};
+render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(()=>{})}
+</script></body></html>
