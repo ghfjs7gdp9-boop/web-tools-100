@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pomodoro Session Calculator | Free Web Tools</title>
+<meta name="description" content="Calculate how many focus-and-break Pomodoro sets fit in your available time. Free, no sign-up. Your data stays in your browser.">
+<link rel="manifest" href="../manifest.json"><meta name="theme-color" content="hsl(327 65% 38%)">
+<style>
+:root{--accent:hsl(327 65% 38%);--accent2:hsl(17 70% 55%);--ink:#1c1917;--muted:#57534e;--line:hsl(327 25% 86%)}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Sans',sans-serif;background:repeating-linear-gradient(45deg,hsl(327 60% 96%) 0 18px,#fff 18px 36px);color:var(--ink);line-height:1.7;min-height:100vh}
+header{padding:30px 20px;background:hsl(327 70% 16%);color:#fff;text-align:left}header a{color:inherit;opacity:.85;font-size:14px}
+.wrap{max-width:760px;margin:0 auto;padding:20px}h1{margin:6px 0;font-size:32px;line-height:1.3;letter-spacing:0}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:2px;padding:20px;margin:16px 0;box-shadow:none}
+label{display:block;font-weight:700;margin:14px 0 4px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:2px;font-size:17px;background:#fff}
+button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.sub{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.result{font-size:34px;font-weight:800;color:var(--accent);margin:10px 0;word-break:break-all;text-align:center;background:hsl(327 70% 94%);border-radius:2px;padding:14px}
+.ad{border:1px dashed #a8a29e;color:#78716c;text-align:center;padding:18px;margin:20px 0;border-radius:12px;background:#fff;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+footer{padding:24px 20px;color:var(--muted);font-size:14px;text-align:center}footer a{color:var(--accent)}
+.muted{color:var(--muted)}.badge{display:inline-block;background:var(--accent2);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+</style><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4779385095220953" crossorigin="anonymous"></script><meta name="google-adsense-account" content="ca-pub-4779385095220953"><link rel="alternate" hreflang="ja" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/pomodoro-kaisuu-keisan/"><link rel="alternate" hreflang="en" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/pomodoro-kaisuu-keisan/en/"><link rel="alternate" hreflang="x-default" href="https://ghfjs7gdp9-boop.github.io/web-tools-100/apps/pomodoro-kaisuu-keisan/"></head><body>
+<header><div class="wrap" style="padding:0"><p><span class="badge">Study</span></p><h1>Pomodoro Session Calculator</h1><p>Calculate how many focus-and-break Pomodoro sets fit in your available time.</p></div></header>
+<main class="wrap">
+<div class="ad" data-ad-slot="top">Advertisement</div>
+<div class="card"><h2>Enter your numbers</h2><label for="availableMinutes">Available time (minutes)</label><input id="availableMinutes" type="number" step="any" inputmode="decimal" value="180">
+<label for="focusMinutes">Focus time (minutes)</label><input id="focusMinutes" type="number" step="any" inputmode="decimal" value="25">
+<label for="breakMinutes">Break time (minutes)</label><input id="breakMinutes" type="number" step="any" inputmode="decimal" value="5">
+<button id="calcBtn" type="button">Calculate</button><button class="sub" id="copyBtn" type="button">Copy result</button>
+<p class="muted">Sets you can do</p><div class="result" id="result">—</div>
+<h3>History (saved on this device)</h3><div id="history" class="muted">No entries yet</div></div>
+<section class="card"><h2>How to use this tool</h2>
+<p>Make sure focus time plus break time is not zero.</p>
+<ol><li>Enter your numbers in the fields above (the preset values are examples).</li>
+<li>Press "Calculate" and the result appears instantly; your history stays on this device.</li>
+<li>Your data is never sent to a server. It is stored only in this browser (localStorage), so clearing browser data will erase it.</li></ol>
+<h2>FAQ</h2>
+<p><strong>Q. Is it free? Do I need an account?</strong><br>A. Yes, it is free and no sign-up is needed. Add it to your home screen to use it like an app (PWA support).</p>
+<p><strong>Q. Can I rely on the result for decisions?</strong><br>A. Treat it as a rough guide. For important decisions about taxes, health, or contracts, always check official sources or a professional.</p>
+<p class="muted">Related keywords: pomodoro how many sessions calculator</p></section>
+<div class="ad" data-ad-slot="bottom">Advertisement</div>
+</main><footer><a href="../../../en/privacy.html">Privacy Policy</a>｜<a href="../../../en/operator.html">About the Operator</a>｜｜<a href="../" hreflang="ja">日本語</a></footer>
+<script>
+const KEY='tool-pomodoro-kaisuu-keisan';
+function values(){const v={};["availableMinutes", "focusMinutes", "breakMinutes"].forEach(id=>v[id]=parseFloat(document.getElementById(id).value)||0);return v}
+function fmt(n){return isFinite(n)?n.toLocaleString('en-US',{maximumFractionDigits:2}):'Cannot calculate'}
+function renderHist(){const h=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('history').innerHTML=h.length?h.slice(-10).reverse().map(x=>`<div>${x.date}：${x.text}</div>`).join(''):'No entries yet'}
+function calc(){const v=values();let r;try{r=(Math.floor(v.availableMinutes/(v.focusMinutes+v.breakMinutes)))}catch(e){r=NaN}
+ const text=fmt(r)+' sets';document.getElementById('result').textContent=text;
+ const h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push({date:new Date().toLocaleString('en-US'),text});localStorage.setItem(KEY,JSON.stringify(h.slice(-50)));renderHist();return text}
+document.getElementById('calcBtn').onclick=calc;
+document.getElementById('copyBtn').onclick=async()=>{await navigator.clipboard.writeText(document.getElementById('result').textContent);alert('Copied!')};
+calc();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('../sw.js').catch(()=>{})}
+</script></body></html>
