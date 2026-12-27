@@ -1,0 +1,15 @@
+{
+ "name": "1日の水分量目安計算",
+ "short_name": "1日の水分量目安計算",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "hsl(138 65% 38%)",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

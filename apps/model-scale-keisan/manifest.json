@@ -1,0 +1,15 @@
+{
+ "name": "模型スケール換算",
+ "short_name": "模型スケール換算",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "hsl(71 65% 38%)",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

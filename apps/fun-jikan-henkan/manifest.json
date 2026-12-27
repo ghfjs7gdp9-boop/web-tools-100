@@ -1,0 +1,15 @@
+{
+ "name": "分から時間への換算",
+ "short_name": "分から時間への換算",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "hsl(295 65% 38%)",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

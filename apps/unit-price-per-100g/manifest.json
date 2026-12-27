@@ -1,0 +1,15 @@
+{
+ "name": "100gあたり単価計算",
+ "short_name": "100gあたり単価計算",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "hsl(202 65% 38%)",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

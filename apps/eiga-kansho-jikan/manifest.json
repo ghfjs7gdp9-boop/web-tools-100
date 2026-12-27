@@ -1,0 +1,15 @@
+{
+ "name": "映画総視聴時間計算",
+ "short_name": "映画総視聴時間計算",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "hsl(80 65% 38%)",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

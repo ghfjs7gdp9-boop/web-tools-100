@@ -1,0 +1,15 @@
+{
+ "name": "腹囲身長比計算",
+ "short_name": "腹囲身長比計算",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "hsl(296 65% 38%)",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}

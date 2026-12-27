@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キャンプ食材量計算｜無料Webツール</title>
+<meta name="description" content="人数と日数と1人1日あたりの量から必要な食材量を計算します。 登録不要・無料。入力データはこの端末のブラウザ内にだけ保存されます。">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="hsl(289 65% 38%)">
+<style>
+:root{--accent:hsl(289 65% 38%);--accent2:hsl(339 70% 55%);--ink:#1c1917;--muted:#57534e;--line:hsl(289 25% 86%)}
+*{box-sizing:border-box}body{margin:0;font-family:'Avenir Next','Hiragino Sans',sans-serif;background:linear-gradient(160deg,hsl(289 70% 94%),#fff 55%);color:var(--ink);line-height:1.7;min-height:100vh}
+header{padding:30px 20px;background:hsl(289 65% 38%);color:#fff;border-radius:0 0 36px 36px;text-align:center}header a{color:inherit;opacity:.85;font-size:14px}
+.wrap{max-width:840px;margin:0 auto;padding:20px}h1{margin:6px 0;font-size:28px;line-height:1.3;letter-spacing:0.04em}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+label{display:block;font-weight:700;margin:14px 0 4px}input{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;font-size:17px;background:#fff}
+button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:14px 8px 0 0}
+button.sub{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.result{font-size:34px;font-weight:800;color:var(--accent);margin:10px 0;word-break:break-all;text-align:center;background:hsl(289 70% 94%);border-radius:10px;padding:14px}
+.ad{border:1px dashed #a8a29e;color:#78716c;text-align:center;padding:18px;margin:20px 0;border-radius:12px;background:#fff;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+footer{padding:24px 20px;color:var(--muted);font-size:14px;text-align:center}footer a{color:var(--accent)}
+.muted{color:var(--muted)}.badge{display:inline-block;background:var(--accent2);color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700}
+</style></head><body>
+<header><div class="wrap" style="padding:0"><p><span class="badge">趣味・便利</span></p><h1>キャンプ食材量計算</h1><p>人数と日数と1人1日あたりの量から必要な食材量を計算します。</p></div></header>
+<main class="wrap">
+<div class="ad" data-ad-slot="top">広告枠（AdSense承認後にここへ広告コードを設置）</div>
+<div class="card"><h2>入力して計算</h2><label for="people">人数</label><input id="people" type="number" step="any" inputmode="decimal" value="4">
+<label for="days">日数</label><input id="days" type="number" step="any" inputmode="decimal" value="2">
+<label for="per">1人1日あたり（g）</label><input id="per" type="number" step="any" inputmode="decimal" value="300">
+<button id="calcBtn" type="button">計算する</button><button class="sub" id="copyBtn" type="button">結果をコピー</button>
+<p class="muted">必要な食材量</p><div class="result" id="result">—</div>
+<h3>計算履歴（この端末に保存）</h3><div id="history" class="muted">まだありません</div></div>
+<section class="card"><h2>このツールの使い方</h2>
+<p>食材ごとに1人1日あたりの量を変えて計算してください。</p>
+<ol><li>上の入力欄に、あなたの数字を入れてください（初期値は例です）。</li>
+<li>「計算する」を押すと結果がすぐ表示され、履歴がこの端末に残ります。</li>
+<li>データはサーバーへ送信されず、この端末のブラウザ（localStorage）にだけ保存されます。ブラウザのデータを消すと記録も消えます。</li></ol>
+<h2>よくある質問</h2>
+<p><strong>Q. 無料ですか？登録は必要ですか？</strong><br>A. 無料で、登録も不要です。ホーム画面に追加すればアプリのように開けます（PWA対応）。</p>
+<p><strong>Q. 結果はそのまま判断に使えますか？</strong><br>A. 目安として使ってください。税金・医療・契約など重要な判断は、公式情報や専門家で必ず確認してください。</p>
+<p class="muted">関連キーワード：キャンプ 食材 量 計算 人数</p></section>
+<div class="ad" data-ad-slot="bottom">広告枠（AdSense承認後にここへ広告コードを設置）</div>
+</main><footer><a href="../../privacy.html">プライバシーポリシー</a>｜<a href="../../operator.html">運営者情報</a>｜</footer>
+<script>
+const KEY='tool-camp-shokuryo-keisan';
+function values(){const v={};["people", "days", "per"].forEach(id=>v[id]=parseFloat(document.getElementById(id).value)||0);return v}
+function fmt(n){return isFinite(n)?n.toLocaleString('ja-JP',{maximumFractionDigits:2}):'計算できません'}
+function renderHist(){const h=JSON.parse(localStorage.getItem(KEY)||'[]');document.getElementById('history').innerHTML=h.length?h.slice(-10).reverse().map(x=>`<div>${x.date}：${x.text}</div>`).join(''):'まだありません'}
+function calc(){const v=values();let r;try{r=(v.people * v.days * v.per)}catch(e){r=NaN}
+ const text=fmt(r)+' g';document.getElementById('result').textContent=text;
+ const h=JSON.parse(localStorage.getItem(KEY)||'[]');h.push({date:new Date().toLocaleString('ja-JP'),text});localStorage.setItem(KEY,JSON.stringify(h.slice(-50)));renderHist();return text}
+document.getElementById('calcBtn').onclick=calc;
+document.getElementById('copyBtn').onclick=async()=>{await navigator.clipboard.writeText(document.getElementById('result').textContent);alert('コピーしました')};
+calc();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>

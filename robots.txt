@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ghfjs7gdp9-boop.github.io/web-tools-100/sitemap.xml
